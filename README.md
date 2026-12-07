@@ -4,6 +4,23 @@ End-to-end data engineering project that ingests live NYC 311 service request da
 
 This project is designed to demonstrate practical data engineering skills across ingestion, validation, feature preparation, artifact generation, orchestration, and reproducible local execution.
 
+## Interactive dashboard
+
+![NYC 311 dashboard overview showing request filters, summary metrics, and charts by hour, borough, and complaint type.](docs/images/nyc311-dashboard.png)
+
+Explore the latest published pipeline snapshot in a browser. From the repository root, run:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the dashboard](http://127.0.0.1:8000/dashboard/). The dashboard uses the existing CSV and JSON artifacts in `data/` and needs only Python's built-in HTTP server for local use.
+
+- **Overview** filters request volume, complaints, closure-date coverage, and flagged counts by borough, complaint type, and creation date.
+- **Data quality** shows the full snapshot's field completeness, inferred types, and duplicate row count.
+- **Anomalies** applies the same request filters and lets you sort flagged records by score or creation time.
+- **Model tuning** ranks the full-snapshot experiments by score gap and shows the selected configuration.
+
 ## Why this project matters
 
 Public service request data is high-volume, semi-structured, and operationally noisy. A reliable pipeline for this type of dataset should do more than ingest records — it should also:

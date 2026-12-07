@@ -6,6 +6,8 @@ This project is designed to demonstrate practical data engineering skills across
 
 ## Interactive dashboard
 
+![NYC 311 dashboard overview showing request filters, summary metrics, and charts by hour, borough, and complaint type.](docs/images/nyc311-dashboard.png)
+
 Explore the latest published pipeline snapshot in a browser. From the repository root, run:
 
 ```bash

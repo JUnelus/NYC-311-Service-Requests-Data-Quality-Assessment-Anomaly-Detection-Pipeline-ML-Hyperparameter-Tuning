@@ -125,34 +125,34 @@ This repository includes a scheduled workflow at `.github/workflows/weekly-nyc31
 
 <!-- AUTO_REPORT_START -->
 ### Weekly Automated Report Snapshot
-_Last updated: 2026-11-30 10:06 UTC_
+_Last updated: 2026-12-07 17:35 UTC_
 
 #### Data quality report (`data/nyc311_quality_report.json`)
 - Row count: 10,000
 - Column count: 12
 - Duplicate rows: 0
 - Top complaint types:
-- HEAT/HOT WATER: 1,560
-- Illegal Parking: 1,307
-- Noise - Residential: 968
-- Blocked Driveway: 524
-- Damaged Tree: 514
+- Illegal Parking: 1,667
+- Noise - Residential: 913
+- Heat/Hot Water: 894
+- Blocked Driveway: 511
+- Unsanitary Condition: 392
 
 #### Best hyperparameters (`data/nyc311_best_hyperparams.json`)
 - n_estimators: 50
 - max_samples: auto
 - contamination: 0.0100
 - Predicted anomaly rate: 0.0100
-- Score gap (P50-P01): 0.0309
+- Score gap (P50-P01): 0.0290
 
 #### Hyperparameter search top runs (`data/hyperparam_search_results.csv`)
 | Rank | n_estimators | max_samples | contamination | score_gap_p50_p01 | predicted_anomaly_rate |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 50 | auto | 0.01 | 0.030940218104142103 | 0.01 |
-| 2 | 50 | auto | 0.05 | 0.030940218104142103 | 0.05 |
-| 3 | 100 | auto | 0.01 | 0.02174576772402953 | 0.0099 |
-| 4 | 100 | auto | 0.05 | 0.02174576772402953 | 0.05 |
-| 5 | 50 | 0.7 | 0.01 | 0.020401817469721584 | 0.01 |
+| 1 | 50 | auto | 0.01 | 0.029040887003356664 | 0.01 |
+| 2 | 50 | auto | 0.05 | 0.029040887003356664 | 0.05 |
+| 3 | 50 | 0.9 | 0.01 | 0.02100672275290122 | 0.01 |
+| 4 | 50 | 0.9 | 0.05 | 0.02100672275290122 | 0.05 |
+| 5 | 100 | auto | 0.01 | 0.020901993131604846 | 0.01 |
 
 #### Anomaly score distribution (`data/anomaly_score_hist.png`)
 ![Latest anomaly score histogram](data/anomaly_score_hist.png)

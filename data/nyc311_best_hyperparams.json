@@ -23,8 +23,8 @@
       "resolution_hours"
     ]
   },
-  "mean_anomaly_score": -0.3214230008075878,
-  "score_std": 0.01011293727727686,
-  "score_gap_p50_p01": 0.030940218104142103,
+  "mean_anomaly_score": -0.3193475243027664,
+  "score_std": 0.009792416071156015,
+  "score_gap_p50_p01": 0.029040887003356664,
   "predicted_anomaly_rate": 0.01
 }

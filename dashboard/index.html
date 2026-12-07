@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132b23">
+  <title>NYC 311 Service Request Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./"><span class="mark">311</span> Service Request Explorer</a>
+      <a href="https://data.cityofnewyork.us/d/erm2-nwe9">Source dataset</a>
+    </div>
+  </header>
+  <main class="container">
+    <header class="intro">
+      <div>
+        <h1>NYC 311 Service Requests</h1>
+        <p>Explore complaint patterns, data quality, and requests flagged by Isolation Forest.</p>
+      </div>
+      <p class="coverage" id="coverage" hidden></p>
+    </header>
+
+    <p id="load-status" class="notice" role="status">Loading the pipeline snapshot…</p>
+    <button id="retry" class="button" type="button" hidden>Retry</button>
+    <noscript><p class="notice">Enable JavaScript to explore the pipeline snapshot.</p></noscript>
+
+    <div id="dashboard" hidden>
+      <nav class="views" aria-label="Dashboard views">
+        <button type="button" aria-pressed="true" data-view="overview" aria-controls="overview">Overview</button>
+        <button type="button" aria-pressed="false" data-view="quality" aria-controls="quality">Data quality</button>
+        <button type="button" aria-pressed="false" data-view="anomalies" aria-controls="anomalies">Anomalies</button>
+        <button type="button" aria-pressed="false" data-view="tuning" aria-controls="tuning">Model tuning</button>
+      </nav>
+
+      <form id="filters" class="filters card" aria-label="Request filters">
+        <label>Borough <select id="borough"><option value="">All boroughs</option></select></label>
+        <label>Complaint type <select id="complaint"><option value="">All types</option></select></label>
+        <label>Created from <input type="date" id="start"></label>
+        <label>Created through <input type="date" id="end"></label>
+        <button class="button" type="reset">Reset filters</button>
+      </form>
+
+      <section id="overview" aria-label="Overview">
+        <dl class="metrics">
+          <div class="card"><dt>Service requests</dt><dd id="request-count"></dd></div>
+          <div class="card"><dt>With a closed date</dt><dd id="closed-rate"></dd></div>
+          <div class="card"><dt>Model-flagged requests</dt><dd id="flagged-count"></dd></div>
+          <div class="card"><dt>Share flagged</dt><dd id="flagged-rate"></dd></div>
+        </dl>
+        <p id="filter-status" class="summary" role="status"></p>
+        <div class="chart-grid" id="overview-charts">
+          <section class="card panel">
+            <h2>Requests by hour</h2>
+            <p class="summary">NYC local time, combined across selected dates</p>
+            <ol id="hourly-chart" class="hourly" aria-label="Request counts by hour"></ol>
+          </section>
+          <section class="card panel">
+            <h2>Requests by borough</h2>
+            <ol id="borough-chart" class="bars"></ol>
+          </section>
+          <section class="card panel wide">
+            <h2>Most reported complaints</h2>
+            <ol id="complaint-chart" class="bars"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="quality" class="card panel" aria-labelledby="quality-title" hidden>
+        <h2 id="quality-title">Field completeness</h2>
+        <p class="summary" id="quality-summary"></p>
+        <p class="summary">A missing closed date can reflect a request that was still open at the time of the snapshot.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Field completeness table">
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Data type</th><th scope="col">Missing rows</th><th scope="col">Missing share</th></tr></thead>
+            <tbody id="quality-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="anomalies" class="card panel" aria-labelledby="anomaly-title" hidden>
+        <h2 id="anomaly-title">Model-flagged requests</h2>
+        <p class="summary">Lower scores indicate more unusual records. Flags identify candidates for investigation.</p>
+        <div class="table-tools">
+          <label>Sort by
+            <select id="anomaly-sort">
+              <option value="score">Most unusual</option>
+              <option value="newest">Newest first</option>
+            </select>
+          </label>
+          <p class="summary" id="anomaly-summary" role="status"></p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Flagged request table">
+          <table>
+            <thead><tr><th scope="col">Request ID</th><th scope="col">Created (NYC)</th><th scope="col">Borough</th><th scope="col">Complaint</th><th scope="col">Agency</th><th scope="col">Score</th></tr></thead>
+            <tbody id="anomaly-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tuning" class="card panel" aria-labelledby="tuning-title" hidden>
+        <h2 id="tuning-title">Isolation Forest experiments</h2>
+        <p class="summary" id="tuning-summary"></p>
+        <p class="summary">Runs are ranked by the gap between the median and first-percentile anomaly scores. The experiment uses the full sample and its selected configuration is separate from the model that flagged requests.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Hyperparameter search table">
+          <table>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Trees</th><th scope="col">Max samples</th><th scope="col">Contamination</th><th scope="col">Score gap</th><th scope="col">Predicted flagged</th></tr></thead>
+            <tbody id="tuning-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>The repository refreshes this sample weekly. The results describe the published sample of up to 10,000 requests.</footer>
+  </main>
+</body>
+</html>
